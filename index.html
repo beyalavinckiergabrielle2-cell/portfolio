@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyala Vinckier Gabrielle – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f1eb;
+    --accent: #1a3a5c;
+    --gold: #c8973a;
+    --soft: #e8e3da;
+    --muted: #7a7060;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245, 241, 235, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  #accueil {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-line {
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--soft);
+    z-index: 0;
+  }
+
+  .hero-bg-line::after {
+    content: '';
+    position: absolute;
+    top: 15%; left: -2px;
+    width: 4px;
+    height: 70%;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-right: 4rem;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--ink);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--gold); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-left: 3rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--accent);
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  .section-divider {
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+    border-radius: 2px;
+  }
+
+  /* ─── COMPÉTENCES ─── */
+  #competences { background: var(--ink); color: var(--paper); padding: 6rem 3rem; max-width: 100%; }
+  #competences .inner { max-width: 1100px; margin: 0 auto; }
+  #competences .section-title { color: var(--paper); }
+  #competences .section-label { color: var(--gold); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .skill-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1.8rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .skill-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .skill-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: rgba(200,151,58,0.15);
+    font-weight: 700;
+  }
+
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.82rem;
+    padding: 0.25rem 0.7rem;
+    background: rgba(255,255,255,0.06);
+    color: var(--paper);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── PROJETS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 2rem;
+    position: relative;
+    transition: box-shadow 0.3s, transform 0.3s;
+    background: var(--white);
+  }
+
+  .project-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,0.1); transform: translateY(-4px); }
+
+  .project-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    line-height: 1.7;
+  }
+
+  .project-techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--soft);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ─── FORMATIONS ─── */
+  #formations { background: var(--soft); max-width: 100%; padding: 6rem 3rem; }
+  #formations .inner { max-width: 1100px; margin: 0 auto; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3rem 2rem;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--soft);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 16px; height: 16px; fill: var(--white); }
+
+  .contact-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  /* ─── FORM ─── */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    border-radius: 0;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  .form-submit {
+    padding: 0.9rem 2rem;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--gold); }
+
+  .form-success {
+    display: none;
+    padding: 1rem 1.5rem;
+    background: #eaf7f0;
+    border-left: 3px solid #2d9e6b;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: #1a6845;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem 3rem;
+    background: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #accueil { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-bg-line { display: none; }
+    .hero-content { padding-right: 0; }
+    .hero-visual { padding-left: 0; flex-direction: row; flex-wrap: wrap; }
+    section { padding: 4rem 1.5rem; }
+    #competences, #formations { padding: 4rem 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">B.V. Gabrielle</span>
+  <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formations">Formations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="accueil" style="max-width:100%; padding-top:7rem;">
+  <div class="hero-bg-line"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Portfolio · 2026</span>
+    <h1 class="hero-name">Beyala Vinckier<br>Gabrielle</h1>
+    <p class="hero-title">Étudiante en Informatique & Intelligence Artificielle</p>
+    <p class="hero-desc">
+      Passionnée par le développement logiciel, l'intelligence artificielle et la cybersécurité,
+      je construis des solutions numériques concrètes avec un objectif clair :
+      contribuer à la transformation digitale de l'Afrique.
+    </p>
+    <a href="#projets" class="hero-cta">Voir mes projets</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat">
+      <span class="stat-number">3+</span>
+      <span class="stat-label">Projets<br>réalisés</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-number">1</span>
+      <span class="stat-label">Hackathon<br>national</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-number">2</span>
+      <span class="stat-label">Langues<br>maîtrisées</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<div id="competences">
+  <div class="inner">
+    <span class="section-label">01 — Compétences</span>
+    <h2 class="section-title">Ce que je maîtrise</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal" data-num="01">
+        <p class="skill-category">Langages</p>
+        <div class="skill-items">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">VBA</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-num="02">
+        <p class="skill-category">Frameworks & Outils</p>
+        <div class="skill-items">
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">Tkinter</span>
+          <span class="skill-tag">openpyxl</span>
+          <span class="skill-tag">SQLite</span>
+          <span class="skill-tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-num="03">
+        <p class="skill-category">Méthodes & Modélisation</p>
+        <div class="skill-items">
+          <span class="skill-tag">MERISE</span>
+          <span class="skill-tag">MCD/MLD</span>
+          <span class="skill-tag">PowerAMC</span>
+          <span class="skill-tag">Algorithmique</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-num="04">
+        <p class="skill-category">Domaines d'intérêt</p>
+        <div class="skill-items">
+          <span class="skill-tag">Cybersécurité</span>
+          <span class="skill-tag">IA / ML</span>
+          <span class="skill-tag">Automatisation</span>
+          <span class="skill-tag">API REST</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" data-num="05">
+        <p class="skill-category">Soft Skills</p>
+        <div class="skill-items">
+          <span class="skill-tag">Travail en équipe</span>
+          <span class="skill-tag">Autonomie</span>
+          <span class="skill-tag">Bilinguisme FR/EN</span>
+          <span class="skill-tag">Communication</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJETS -->
+<section id="projets">
+  <span class="section-label">02 — Projets</span>
+  <h2 class="section-title">Mes réalisations</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <p class="project-type">Application Desktop · 2025</p>
+      <h3 class="project-name">ROYAL B</h3>
+      <p class="project-desc">
+        Système complet de gestion de stock pour boutiques électroniques.
+        Développé avec Python et présenté devant un jury professionnel,
+        ce projet couvre la gestion des produits, des ventes et des rapports.
+      </p>
+      <div class="project-techs">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Flask</span>
+        <span class="tech-badge">Tkinter</span>
+        <span class="tech-badge">MySQL</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-type">Hackathon National · 2025</p>
+      <h3 class="project-name">Application Full-Stack</h3>
+      <p class="project-desc">
+        Application construite de A à Z en solo lors d'un hackathon national au Cameroun.
+        De la conception à la mise en production, ce défi a renforcé ma capacité à
+        livrer sous contrainte de temps.
+      </p>
+      <div class="project-techs">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Flask</span>
+        <span class="tech-badge">SQLite</span>
+        <span class="tech-badge">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-type">Automatisation & IA · 2025</p>
+      <h3 class="project-name">CDP Consolidation</h3>
+      <p class="project-desc">
+        Outil VBA Excel de consolidation de données de recrutement étudiant,
+        intégrant l'API Gemini (IA), la génération automatique de PDF,
+        des dashboards dynamiques et l'envoi d'e-mails via CDO.
+      </p>
+      <div class="project-techs">
+        <span class="tech-badge">VBA</span>
+        <span class="tech-badge">Excel</span>
+        <span class="tech-badge">API Gemini</span>
+        <span class="tech-badge">CDO / Gmail</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-type">Modélisation BD · 2025</p>
+      <h3 class="project-name">StockApp – Modélisation</h3>
+      <p class="project-desc">
+        Conception complète de la base de données d'une application de gestion de stock :
+        MCD et MLD réalisés sous PowerAMC 15.1, avec application stricte de la méthode MERISE.
+      </p>
+      <div class="project-techs">
+        <span class="tech-badge">MERISE</span>
+        <span class="tech-badge">PowerAMC</span>
+        <span class="tech-badge">MCD/MLD</span>
+        <span class="tech-badge">SQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMATIONS & EXPÉRIENCES -->
+<div id="formations">
+  <div class="inner">
+    <span class="section-label">03 — Formations & Expériences</span>
+    <h2 class="section-title">Mon parcours</h2>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <p class="timeline-date">2025 – En cours</p>
+        <h3 class="timeline-title">Informatique & Intelligence Artificielle</h3>
+        <p class="timeline-sub">École Supérieure Française Keyce – Yaoundé, Cameroun</p>
+        <p class="timeline-desc">
+          Formation spécialisée en développement logiciel, bases de données, algorithmique
+          et intelligence artificielle. Projets pratiques en Python, VBA, Flask et SQL.
+          Modules couvrant la cybersécurité, les réseaux et la modélisation.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <p class="timeline-date">2025</p>
+        <h3 class="timeline-title">Hackathon National – Cameroun</h3>
+        <p class="timeline-sub">Compétition nationale d'innovation numérique</p>
+        <p class="timeline-desc">
+          Participation et réalisation d'une application complète en solo,
+          de la conception technique à la démonstration finale devant un jury.
+          Expérience formatrice en gestion de projet sous contrainte et en autonomie.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <p class="timeline-date">2024 – 2025</p>
+        <h3 class="timeline-title">Baccalauréat – Série C</h3>
+        <p class="timeline-sub">Cameroun</p>
+        <p class="timeline-desc">
+          Obtention du baccalauréat scientifique, avec solide formation en mathématiques,
+          physique et sciences de l'ingénieur — socle de rigueur analytique
+          pour ma formation en informatique.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-label">04 — Contact</span>
+  <h2 class="section-title">Me contacter</h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p>Vous souhaitez me contacter pour une collaboration, une opportunité
+         ou simplement échanger ? Je suis disponible et toujours ouverte
+         à de nouvelles perspectives.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <span class="contact-text">gabriellebeyala91@gmail.com</span>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+        </div>
+        <span class="contact-text">+237 6 22 18 33 06</span>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+          </svg>
+        </div>
+        <span class="contact-text">Yaoundé, Cameroun</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" placeholder="Votre nom" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="sujet">Sujet</label>
+          <input type="text" id="sujet" placeholder="Objet de votre message" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Votre message..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer le message</button>
+        <div class="form-success" id="successMsg">
+          ✓ Message envoyé — je reviendrai vers vous rapidement.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Beyala Vinckier Gabrielle &nbsp;·&nbsp; Portfolio – Candidature SUPINFO Caen
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit simulation
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => {
+      document.getElementById('successMsg').style.display = 'none';
+    }, 5000);
+  }
+</script>
+</body>
+</html>
